@@ -113,6 +113,23 @@ public class DonorStore {
         return getAllDonors().size();
     }
 
+    public static java.util.Map<String, Integer> getCountByBloodGroup() {
+        java.util.Map<String, Integer> counts = new java.util.LinkedHashMap<>();
+        String[] groups = {"A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"};
+        for (String g : groups) counts.put(g, 0);
+        String sql = "SELECT blood_group, COUNT(*) AS total FROM donors GROUP BY blood_group";
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                counts.put(rs.getString("blood_group"), rs.getInt("total"));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return counts;
+    }
+
     private static Donor mapDonor(ResultSet rs) throws SQLException {
         return new Donor(
                 rs.getString("name"),
