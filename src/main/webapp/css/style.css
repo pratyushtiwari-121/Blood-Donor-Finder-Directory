@@ -1,0 +1,396 @@
+/* ==========================================================
+   Blood Donor Finder Directory - Modern Deep-Red Theme
+   ========================================================== */
+
+:root {
+    --primary-red: #9b1c1c;
+    --primary-red-dark: #7a1212;
+    --primary-red-light: #c53030;
+    --accent-bg: #fef2f2;
+    --page-bg: #f8f9fa;
+    --card-bg: #ffffff;
+    --text-dark: #1f2937;
+    --text-muted: #6b7280;
+    --border-color: #e5e7eb;
+    --success-green: #15803d;
+    --success-bg: #f0fdf4;
+    --error-red: #b91c1c;
+    --error-bg: #fef2f2;
+    --grey-status: #6b7280;
+    --grey-bg: #f3f4f6;
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.08);
+    --radius-card: 14px;
+    --radius-input: 8px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--page-bg);
+    color: var(--text-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.6;
+}
+
+/* Header */
+.site-header {
+    background: linear-gradient(135deg, var(--primary-red-dark) 0%, var(--primary-red) 60%, var(--primary-red-light) 100%);
+    color: #ffffff;
+    text-align: center;
+    padding: 2.25rem 1.25rem;
+    box-shadow: 0 4px 14px rgba(155, 28, 28, 0.25);
+}
+
+.site-header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.35rem;
+}
+
+.site-header .subtitle {
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 400;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2.5rem 1.25rem 3rem;
+}
+
+/* Cards */
+.card {
+    background-color: var(--card-bg);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+    padding: 2.25rem 2.5rem;
+    width: 100%;
+    border: 1px solid rgba(229, 231, 235, 0.8);
+}
+
+.center-card {
+    max-width: 480px;
+}
+
+.results-card {
+    max-width: 920px;
+}
+
+.card-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-red-dark);
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+/* Forms */
+.form-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.form-group label {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.required {
+    color: var(--primary-red-light);
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    font-size: 0.98rem;
+    border: 1px solid #d1d5db;
+    border-radius: var(--radius-input);
+    background-color: #ffffff;
+    color: var(--text-dark);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary-red-light);
+    box-shadow: 0 0 0 3px rgba(197, 48, 48, 0.15);
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 0.85rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    border-radius: var(--radius-input);
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.btn-block {
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+.btn-primary {
+    background-color: var(--primary-red);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(155, 28, 28, 0.25);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-red-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(122, 18, 18, 0.3);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    background-color: #ffffff;
+    color: var(--primary-red);
+    border: 1.5px solid var(--primary-red);
+}
+
+.btn-secondary:hover {
+    background-color: var(--accent-bg);
+}
+
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.85rem;
+    margin-top: 1.75rem;
+}
+
+/* Below Card Link */
+.below-card-link {
+    margin-top: 1.35rem;
+    font-size: 0.98rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.below-card-link a {
+    color: var(--primary-red);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1.5px solid transparent;
+    transition: border-color 0.2s ease;
+}
+
+.below-card-link a:hover {
+    border-bottom-color: var(--primary-red);
+}
+
+/* Search Meta Info */
+.search-meta {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    font-size: 0.98rem;
+}
+
+/* Table */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.donor-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    min-width: 600px;
+}
+
+.donor-table thead {
+    background-color: var(--primary-red);
+    color: #ffffff;
+}
+
+.donor-table th,
+.donor-table td {
+    padding: 0.9rem 1rem;
+    font-size: 0.95rem;
+}
+
+.donor-table tbody tr {
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.15s ease;
+}
+
+.donor-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.donor-table tbody tr:hover {
+    background-color: var(--accent-bg);
+}
+
+/* Badges */
+.blood-badge {
+    display: inline-block;
+    background-color: var(--primary-red-light);
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+}
+
+.status-available {
+    display: inline-block;
+    color: var(--success-green);
+    background-color: var(--success-bg);
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+}
+
+.status-unavailable {
+    display: inline-block;
+    color: var(--grey-status);
+    background-color: var(--grey-bg);
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+}
+
+/* Message Boxes */
+.message-box {
+    padding: 1.25rem 1.4rem;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.message-box h2 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.success-box {
+    background-color: var(--success-bg);
+    border: 1px solid #bbf7d0;
+    color: var(--success-green);
+}
+
+.error-box {
+    background-color: var(--error-bg);
+    border: 1px solid #fecaca;
+    color: var(--error-red);
+    text-align: left;
+}
+
+.error-box h2 {
+    text-align: center;
+}
+
+.error-list {
+    margin-top: 0.65rem;
+    padding-left: 1.35rem;
+}
+
+.error-list li {
+    margin-bottom: 0.3rem;
+}
+
+.empty-box {
+    background-color: var(--grey-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    font-weight: 500;
+    padding: 2rem 1.25rem;
+}
+
+.donor-summary {
+    margin-top: 1.25rem;
+    padding: 1rem 1.25rem;
+    background-color: #f9fafb;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.95rem;
+}
+
+/* Footer */
+.site-footer {
+    text-align: center;
+    padding: 1.25rem;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    border-top: 1px solid var(--border-color);
+    background-color: #ffffff;
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+    .site-header {
+        padding: 1.75rem 1rem;
+    }
+
+    .site-header h1 {
+        font-size: 1.55rem;
+    }
+
+    .main-content {
+        padding: 1.5rem 1rem 2rem;
+    }
+
+    .card {
+        padding: 1.6rem 1.25rem;
+    }
+
+    .card-title {
+        font-size: 1.3rem;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    .action-buttons .btn {
+        width: 100%;
+    }
+}
