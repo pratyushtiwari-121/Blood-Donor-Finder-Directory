@@ -1,27 +1,22 @@
 # Blood Donor Finder Directory
 
-A clean, responsive **Advanced Java** web application built using **HTML, CSS, Java Servlets (`javax.servlet`), Apache Tomcat 9, and Maven**. It allows people to register as blood donors and enables users to search for donors by blood group and city during an emergency.
+A clean, responsive **Advanced Java** web application built using **HTML, CSS, Java Servlets (`javax.servlet`), MySQL with JDBC, Apache Tomcat 9, and Maven**. People can register as blood donors, and users can search for donors by **name**, or by **blood group and city**, during an emergency.
 
-> **Important Note on Data Storage:**  
-> This project does **not** use MySQL, JDBC, or any external database. All donor records are stored **in memory** inside a `static ArrayList<Donor>` in `DonorStore.java`, pre-loaded with 15 sample donors. Newly registered donors appear in search results immediately while the server is running. When Tomcat restarts, the list resets to the pre-loaded sample donors. **MySQL database integration is planned as future scope.**
+> **Data Storage:** Donor records are stored permanently in **MySQL** database `blood_donor_db`, table `donors`, using JDBC `PreparedStatement`. No external dataset is used; records are added only through the registration form and stay saved after server restart.
 
 ## Features
 
 1. **Search for Blood Donors (`index.html` → `SearchDonorServlet`)**
-   - Required **Blood Group** dropdown (`A+`, `A-`, `B+`, `B-`, `AB+`, `AB-`, `O+`, `O-`).
-   - Optional **City** text box (case-insensitive matching).
-   - Displays matching donors in a clean, responsive table with red pill badges for blood group and green/grey badges for availability status.
-   - Displays `"No donors found for this search."` when no donor matches.
+   - Search by donor name (partial name also works, e.g. `aar` finds Aarav).
+   - Or search by blood group dropdown (`A+`, `A-`, `B+`, `B-`, `AB+`, `AB-`, `O+`, `O-`) with optional city (case-insensitive).
+   - Results in a clean table with blood group badges and availability status.
+   - Shows `"No donors found for this search."` when no donor matches.
 
 2. **Register as a Blood Donor (`register.html` → `RegisterDonorServlet`)**
-   - Collects Full Name, Blood Group, City, Contact Number, Age, and Availability (`Yes`/`No`).
-   - Server-side validation:
-     - All fields are required.
-     - Age must be between `18` and `65`.
-     - Contact number must be exactly `10` digits.
-     - Duplicate contact numbers are rejected.
-   - Escapes all user input before rendering HTML to prevent XSS attacks.
-   - Adds valid donors directly to the in-memory `ArrayList<Donor>` so they appear in search results right away.
+   - Full Name, Blood Group, City, Contact Number, Age, Availability.
+   - Validation: all fields required, age 18–65, contact exactly 10 digits, duplicate contact rejected.
+   - User input is escaped before rendering HTML to prevent XSS.
+   - Valid donors are inserted into MySQL and appear in search immediately.
 
 3. **3-Screen Responsive UI**
    - Screen 1: Home / Search Page (`index.html`)
@@ -30,91 +25,47 @@ A clean, responsive **Advanced Java** web application built using **HTML, CSS, J
 
 ## Technologies Used
 
-- **Backend:** Java 8, Java Servlet API 4.0.1 (`javax.servlet`)
+- **Backend:** Java, Java Servlet API 4.0.1 (`javax.servlet`)
+- **Database:** MySQL 8.0 with JDBC (MySQL Connector/J)
 - **Server:** Apache Tomcat 9
 - **Build Tool:** Apache Maven (`war` packaging)
 - **Frontend:** HTML5, CSS3 (deep-red responsive theme)
-- **Storage:** In-memory Java `ArrayList<Donor>` (no database / no JDBC)
 
 ## Project Structure
 
-```text
+```
 blood-donor-finder/
 ├── pom.xml
 ├── .gitignore
 ├── README.md
 ├── PRESENTATION.md
-├── sample_donors_dataset.csv
-└── src/
-    └── main/
-        ├── java/
-        │   └── com/
-        │       └── blooddonor/
-        │           ├── model/
-        │           │   └── Donor.java
-        │           ├── store/
-        │           │   └── DonorStore.java
-        │           └── servlet/
-        │               ├── RegisterDonorServlet.java
-        │               └── SearchDonorServlet.java
-        └── webapp/
-            ├── index.html
-            ├── register.html
-            ├── css/
-            │   └── style.css
-            └── WEB-INF/
-                └── web.xml
+├── database.sql
+└── src/main/
+    ├── java/com/blooddonor/
+    │   ├── model/Donor.java
+    │   ├── store/DBConnection.java
+    │   ├── store/DonorStore.java
+    │   └── servlet/RegisterDonorServlet.java
+    │   └── servlet/SearchDonorServlet.java
+    └── webapp/
+        ├── index.html
+        ├── register.html
+        ├── css/style.css
+        └── WEB-INF/web.xml
 ```
 
-## How to Run on Apache Tomcat 9
+## How to Run
 
-### Prerequisites
-- **JDK 8** (or compatible JDK such as JDK 11/17 compiling with target 1.8)
-- **Apache Maven**
-- **Apache Tomcat 9** (important: Tomcat 10+ uses `jakarta.servlet`, which is not compatible with `javax.servlet`)
-
-### Step-by-Step Instructions
-
-1. **Build the WAR file using Maven**  
-   Open a terminal in the project root folder and run:
-   ```bash
-   mvn clean package
-   ```
-   This generates:
-   ```text
-   target/blood-donor-finder.war
-   ```
-
-2. **Deploy the WAR file to Apache Tomcat 9**  
-   Copy `target/blood-donor-finder.war` into your Tomcat 9 `webapps` directory:
-   ```text
-   <TOMCAT_9_HOME>/webapps/blood-donor-finder.war
-   ```
-
-3. **Start Apache Tomcat 9**  
-   - **Windows:** Run `<TOMCAT_9_HOME>\bin\startup.bat`
-   - **Linux / macOS:** Run `<TOMCAT_9_HOME>/bin/startup.sh`
-
-   Tomcat will automatically extract the WAR file into `<TOMCAT_9_HOME>/webapps/blood-donor-finder/`.
-
-4. **Open in Your Browser**  
-   Visit:
-   ```text
-   http://localhost:8080/blood-donor-finder/
-   ```
-
-5. **Stop Tomcat (when finished)**  
-   - **Windows:** Run `<TOMCAT_9_HOME>\bin\shutdown.bat`
-   - **Linux / macOS:** Run `<TOMCAT_9_HOME>/bin/shutdown.sh`
-
-## Sample Data
-
-- `DonorStore.java` comes pre-loaded with **15 sample donors** across all 8 blood groups and major Indian cities (including `O+` donors in `Delhi`).
-- `sample_donors_dataset.csv` includes **20 sample donors** for reference and live demo registration ideas.
+1. Install JDK, Apache Maven, Apache Tomcat 9, and MySQL Server 8.0.
+2. Create the database: run `database.sql` in MySQL (`mysql -u root -p < database.sql`).
+3. In `DBConnection.java`, set your MySQL root password (replace `your_password`).
+4. Build: `mvn clean package` → creates `target/blood-donor-finder.war`.
+5. Copy the WAR into Tomcat 9 `webapps` folder and start Tomcat (`startup.bat` on Windows).
+6. Open `http://localhost:8080/blood-donor-finder/`
 
 ## Future Scope
 
-- Replace the in-memory `ArrayList` with a persistent **MySQL** database using **JDBC** and connection pooling.
-- Add donor login/profile management so donors can update their availability status.
-- Integrate SMS/email alerts for urgent blood requests.
-- Add hospital/blood bank verification and distance-based city search.
+- Donor login/profile management and availability update.
+- Blood compatibility search (e.g. O- universal donor).
+- SMS/email alerts for urgent blood requests.
+- Hospital/blood bank verification and distance-based city search.
