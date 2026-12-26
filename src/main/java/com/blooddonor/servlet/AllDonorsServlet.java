@@ -32,6 +32,13 @@ public class AllDonorsServlet extends HttpServlet {
         out.println("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">");
         out.println("<title>All Donors - Blood Donor Finder Directory</title>");
         out.println("<link rel=\"stylesheet\" href=\"css/style.css\"></head><body>");
+        out.println("<div class=\"layout\"><aside class=\"sidebar\">");
+        out.println("<div class=\"logo\"><div class=\"logo-icon\">&#10084;</div><div><h2>Blood Donor Finder Directory</h2><p>Blood Donation Management</p></div></div>");
+        out.println("<a class=\"nav-link active\" href=\"allDonors\">&#9638; Dashboard</a>");
+        out.println("<a class=\"nav-link\" href=\"index.html\">&#128269; Find Donors</a>");
+        out.println("<a class=\"nav-link\" href=\"register.html\">&#128100; Donor Registry</a>");
+        out.println("<a class=\"nav-link\" href=\"allDonors\">&#129656; Blood Requests</a></aside>");
+        out.println("<div class=\"content-area\">");
         out.println("<header class=\"site-header\"><div class=\"container\">");
         out.println("<h1>Blood Donor Finder Directory</h1><p class=\"subtitle\">Find a donor. Save a life.</p></div></header>");
         out.println("<main class=\"main-content\"><div class=\"card results-card\">");
@@ -71,7 +78,7 @@ public class AllDonorsServlet extends HttpServlet {
         out.println("<div class=\"action-buttons\">");
         out.println("<a href=\"index.html\" class=\"btn btn-primary\">Search Donors</a>");
         out.println("<a href=\"register.html\" class=\"btn btn-secondary\">Register as a Donor</a></div>");
-        out.println("</div></main>");
+        out.println("</div></main></div></div>");
         out.println("<footer class=\"site-footer\"><p>Blood Donor Finder Directory &bull; Every drop counts.</p></footer>");
         out.println("</body></html>");
     }
