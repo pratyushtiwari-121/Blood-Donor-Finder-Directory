@@ -24,7 +24,6 @@ public class AllDonorsServlet extends HttpServlet {
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
         List<Donor> donors = DonorStore.getAllDonors();
-        Map<String, Integer> counts = DonorStore.getCountByBloodGroup();
         PrintWriter out = response.getWriter();
 
         out.println("<!DOCTYPE html>");
@@ -34,28 +33,16 @@ public class AllDonorsServlet extends HttpServlet {
         out.println("<link rel=\"stylesheet\" href=\"css/style.css\"></head><body>");
         out.println("<div class=\"layout\"><aside class=\"sidebar\">");
         out.println("<div class=\"logo\"><div class=\"logo-icon\">&#10084;</div><div><h2>Blood Donor Finder Directory</h2><p>Blood Donation Management</p></div></div>");
-        out.println("<a class=\"nav-link active\" href=\"allDonors\">&#9638; Dashboard</a>");
+        out.println("<a class=\"nav-link\" href=\"dashboard\">&#9638; Dashboard</a>");
         out.println("<a class=\"nav-link\" href=\"index.html\">&#128269; Find Donors</a>");
         out.println("<a class=\"nav-link\" href=\"register.html\">&#128100; Donor Registry</a>");
-        out.println("<a class=\"nav-link\" href=\"allDonors\">&#129656; Blood Requests</a></aside>");
+        out.println("<a class=\"nav-link active\" href=\"allDonors\">&#129656; Blood Requests</a></aside>");
         out.println("<div class=\"content-area\">");
         out.println("<header class=\"site-header\"><div class=\"container\">");
         out.println("<h1>Blood Donor Finder Directory</h1><p class=\"subtitle\">Find a donor. Save a life.</p></div></header>");
         out.println("<main class=\"main-content\"><div class=\"card results-card\">");
-        out.println("<h2 class=\"card-title\">Donor Dashboard</h2>");
-        out.println("<p class=\"search-meta\">Total Donors: <strong>" + donors.size() + "</strong></p>");
-
-        out.println("<div class=\"table-responsive\"><table class=\"donor-table\"><thead><tr>");
-        for (String group : counts.keySet()) {
-            out.println("<th><span class=\"blood-badge\">" + escapeHtml(group) + "</span></th>");
-        }
-        out.println("</tr></thead><tbody><tr>");
-        for (Integer count : counts.values()) {
-            out.println("<td><strong>" + count + "</strong></td>");
-        }
-        out.println("</tr></tbody></table></div>");
-
         out.println("<h2 class=\"card-title\">All Donors</h2>");
+        out.println("<p class=\"search-meta\">Total Donors: <strong>" + donors.size() + "</strong></p>");
         if (donors.isEmpty()) {
             out.println("<div class=\"message-box empty-box\"><p>No donors registered yet.</p></div>");
         } else {
