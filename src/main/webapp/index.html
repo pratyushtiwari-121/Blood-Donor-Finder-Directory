@@ -20,8 +20,13 @@
 
             <form action="searchDonor" method="get" class="form-layout">
                 <div class="form-group">
-                    <label for="bloodGroup">Blood Group <span class="required">*</span></label>
-                    <select id="bloodGroup" name="bloodGroup" required>
+                    <label for="name">Donor Name (Optional)</label>
+                    <input type="text" id="name" name="name" placeholder="Enter donor name">
+                </div>
+
+                <div class="form-group">
+                    <label for="bloodGroup">Blood Group</label>
+                    <select id="bloodGroup" name="bloodGroup">
                         <option value="" disabled selected>-- Select Blood Group --</option>
                         <option value="A+">A+</option>
                         <option value="A-">A-</option>

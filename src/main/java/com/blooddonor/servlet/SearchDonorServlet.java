@@ -34,20 +34,24 @@ public class SearchDonorServlet extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("text/html;charset=UTF-8");
 
+        String name = trimOrEmpty(request.getParameter("name"));
         String bloodGroup = trimOrEmpty(request.getParameter("bloodGroup")).toUpperCase();
         String city = trimOrEmpty(request.getParameter("city"));
 
         PrintWriter out = response.getWriter();
 
-        // Validate required blood group
-        if (bloodGroup.isEmpty() || !VALID_BLOOD_GROUPS.contains(bloodGroup)) {
+        // Validate: name OR valid blood group is required
+        if (name.isEmpty() && (bloodGroup.isEmpty() || !VALID_BLOOD_GROUPS.contains(bloodGroup))) {
             response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
             renderInvalidSearchPage(out);
             return;
         }
 
-        // Perform in-memory search
-        List<Donor> results = DonorStore.searchDonors(bloodGroup, city);
+        // Search by name if given, else by blood group + city
+        List<Donor> results = name.isEmpty()
+                ? DonorStore.searchDonors(bloodGroup, city)
+                : DonorStore.searchDonorsByName(name);
+        String safeName = escapeHtml(name);
         String safeBloodGroup = escapeHtml(bloodGroup);
         String safeCity = escapeHtml(city);
 
@@ -71,7 +75,9 @@ public class SearchDonorServlet extends HttpServlet {
         out.println("            <h2 class=\"card-title\">Available Donors</h2>");
 
         // Display current search criteria
-        if (city.isEmpty()) {
+        if (!name.isEmpty()) {
+            out.println("            <p class=\"search-meta\">Showing results for donor name <strong>" + safeName + "</strong> (" + results.size() + " found)</p>");
+        } else if (city.isEmpty()) {
             out.println("            <p class=\"search-meta\">Showing results for blood group <span class=\"blood-badge\">"
                     + safeBloodGroup + "</span> in <strong>All Cities</strong> (" + results.size() + " found)</p>");
         } else {

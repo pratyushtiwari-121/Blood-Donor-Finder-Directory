@@ -74,6 +74,26 @@ public class DonorStore {
         return results;
     }
 
+    public static List<Donor> searchDonorsByName(String name) {
+        List<Donor> results = new ArrayList<>();
+        if (name == null || name.trim().isEmpty()) {
+            return results;
+        }
+        String sql = "SELECT * FROM donors WHERE LOWER(name) LIKE LOWER(?) ORDER BY name";
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, "%" + name.trim() + "%");
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    results.add(mapDonor(rs));
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return results;
+    }
+
     public static List<Donor> getAllDonors() {
         List<Donor> results = new ArrayList<>();
         String sql = "SELECT * FROM donors ORDER BY name";
